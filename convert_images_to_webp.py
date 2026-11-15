@@ -1,41 +1,45 @@
+
 from pathlib import Path
 from PIL import Image
 
-# Thư mục chứa các folder ảnh: cat_puzzle, cat_slide, ...
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(r"D:\Android\Puzzle_Cat\CozyPuzzle_Data\cat_funiture")
 
-# Chất lượng WebP (0-100)
 WEBP_QUALITY = 90
-
-# False: giữ ảnh gốc sau khi chuyển đổi
-# True: xóa ảnh gốc sau khi đã tạo WebP thành công
 DELETE_ORIGINAL = True
 
-SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
+SUPPORTED_EXTENSIONS = {
+    ".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"
+}
 
 
-def convert_folder(folder: Path):
+def convert_folder(root: Path):
     image_files = sorted(
         (
-            path for path in folder.iterdir()
-            if path.is_file() and path.suffix.lower() in SUPPORTED_EXTENSIONS
+            path for path in root.rglob("*")
+            if path.is_file()
+            and path.suffix.lower() in SUPPORTED_EXTENSIONS
         ),
-        key=lambda path: path.name.lower()
+        key=lambda path: str(path).lower()
     )
 
     if not image_files:
+        print("Không tìm thấy ảnh.")
         return
 
-    print(f"\n[{folder.name}] Tìm thấy {len(image_files)} ảnh")
+    print(f"Tìm thấy {len(image_files)} ảnh")
 
-    for index, source in enumerate(image_files, start=1):
-        destination = folder / f"{index:03d}.webp"
+    success = 0
+    failed = 0
+
+    for source in image_files:
+        destination = source.with_suffix(".webp")
 
         try:
             with Image.open(source) as image:
-                # Giữ ảnh có nền trong suốt; chuyển mode phù hợp với WebP
                 if image.mode not in ("RGB", "RGBA"):
-                    image = image.convert("RGBA" if "A" in image.getbands() else "RGB")
+                    image = image.convert(
+                        "RGBA" if "A" in image.getbands() else "RGB"
+                    )
 
                 image.save(
                     destination,
@@ -47,31 +51,20 @@ def convert_folder(folder: Path):
             if DELETE_ORIGINAL:
                 source.unlink()
 
-            print(f"  OK: {source.name} -> {destination.name}")
+            print(f"OK: {source.relative_to(root)}")
+            success += 1
 
         except Exception as error:
-            print(f"  LỖI: {source.name}: {error}")
+            print(f"LỖI: {source}: {error}")
+            failed += 1
 
-
-def main():
-    if not ROOT_DIR.exists():
-        print(f"Không tìm thấy thư mục: {ROOT_DIR}")
-        return
-
-    folders = sorted(
-        (path for path in ROOT_DIR.iterdir() if path.is_dir()),
-        key=lambda path: path.name.lower()
-    )
-
-    if not folders:
-        print("Không tìm thấy folder con nào.")
-        return
-
-    for folder in folders:
-        convert_folder(folder)
-
-    print("\nHoàn tất chuyển đổi.")
+    print("\n===== KẾT QUẢ =====")
+    print(f"Thành công: {success}")
+    print(f"Thất bại: {failed}")
 
 
 if __name__ == "__main__":
-    main()
+    if ROOT_DIR.exists():
+        convert_folder(ROOT_DIR)
+    else:
+        print(f"Không tìm thấy: {ROOT_DIR}")
