@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "recipes": [
-    {"id": "dish_shrimp_rice", "name": "Shrimp rice", "image": "market/extra/rice_1.webp", "sell_price": 18, "affection": 16, "ingredients": [{"id": "shrimp", "count": 1}, {"id": "rice", "count": 1}, {"id": "water", "count": 1}]},
-    {"id": "dish_cheese_omelette", "name": "Cheese omelette", "image": "market/extra/egg_1.webp", "sell_price": 19, "affection": 17, "ingredients": [{"id": "egg", "count": 2}, {"id": "cheese", "count": 1}]},
-    {"id": "dish_chicken_porridge", "name": "Chicken porridge", "image": "market/extra/chicken_2.webp", "sell_price": 20, "affection": 18, "ingredients": [{"id": "chicken_breast", "count": 1}, {"id": "rice", "count": 1}, {"id": "carrot", "count": 1}, {"id": "water", "count": 1}]},
-    {"id": "dish_meat_stew", "name": "Meat stew", "image": "market/extra/meat_1.webp", "sell_price": 23, "affection": 20, "ingredients": [{"id": "meat", "count": 1}, {"id": "potato", "count": 1}, {"id": "carrot", "count": 1}, {"id": "water", "count": 1}]},
-    {"id": "dish_honey_pancake", "name": "Honey pancake", "image": "market/treats/waffle.webp", "sell_price": 26, "affection": 24, "ingredients": [{"id": "flour", "count": 1}, {"id": "egg", "count": 1}, {"id": "fresh_milk", "count": 1}, {"id": "honey", "count": 1}]},
-    {"id": "dish_apple_pie", "name": "Apple pie", "image": "market/treats/cake.webp", "sell_price": 24, "affection": 22, "ingredients": [{"id": "apple", "count": 2}, {"id": "flour", "count": 1}, {"id": "honey", "count": 1}]}
+    {"id": "dish_shrimp_rice", "name": "Shrimp rice", "image": "market/extra/rice_1.webp", "sell_price": 18, "affection": 16, "ingredients": [{"id": "water", "count": 1}, {"id": "rice", "count": 1, "prep": ["wash"]}, {"id": "shrimp", "count": 1, "prep": ["wash", "peel"]}]},
+    {"id": "dish_cheese_omelette", "name": "Cheese omelette", "image": "market/extra/egg_1.webp", "sell_price": 19, "affection": 17, "ingredients": [{"id": "egg", "count": 2, "prep": ["crack"]}, {"id": "cheese", "count": 1, "prep": ["chop"]}]},
+    {"id": "dish_chicken_porridge", "name": "Chicken porridge", "image": "market/extra/chicken_2.webp", "sell_price": 20, "affection": 18, "ingredients": [{"id": "water", "count": 1}, {"id": "rice", "count": 1, "prep": ["wash"]}, {"id": "chicken_breast", "count": 1, "prep": ["wash", "chop"]}, {"id": "carrot", "count": 1, "prep": ["wash", "peel", "chop"]}]},
+    {"id": "dish_meat_stew", "name": "Meat stew", "image": "market/extra/meat_1.webp", "sell_price": 23, "affection": 20, "ingredients": [{"id": "water", "count": 1}, {"id": "meat", "count": 1, "prep": ["wash", "chop"]}, {"id": "potato", "count": 1, "prep": ["wash", "peel", "chop"]}, {"id": "carrot", "count": 1, "prep": ["wash", "peel", "chop"]}]},
+    {"id": "dish_honey_pancake", "name": "Honey pancake", "image": "market/treats/waffle.webp", "sell_price": 26, "affection": 24, "ingredients": [{"id": "flour", "count": 1}, {"id": "egg", "count": 1, "prep": ["crack"]}, {"id": "fresh_milk", "count": 1}, {"id": "honey", "count": 1}]},
+    {"id": "dish_apple_pie", "name": "Apple pie", "image": "market/treats/cake.webp", "sell_price": 24, "affection": 22, "ingredients": [{"id": "flour", "count": 1}, {"id": "apple", "count": 2, "prep": ["wash", "peel", "chop"]}, {"id": "honey", "count": 1}]}
   ]
 }
