@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "data_version": 3,
+  "data_version": 4,
   "app_min_version": "1.0",
-  "updated_at": "2026-12-02T00:00:00Z",
+  "updated_at": "2026-12-03T00:00:00Z",
   "files": {
     "game_config": "config/game_config.json",
     "cat_puzzle": "cat_puzzle/cat_puzzle.json",
@@ -18,6 +18,7 @@
     "cat_slide": "cat_slide/cat_slide.json",
     "cat_funiture": "cat_funiture/cat_funiture.json",
     "market": "market/market.json",
+    "recipes": "market/recipes.json",
     "room_index": "cat_funiture/index.json",
     "cat_action_map": "cat_funiture/cat_action_map.json"
   }
