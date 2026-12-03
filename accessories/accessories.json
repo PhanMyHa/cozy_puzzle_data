@@ -1,8 +1,25 @@
 {
   "schema_version": 1,
   "accessories": [
-    {"id": "crown", "name": "Golden Crown", "slot": "head", "price": 60, "image": "accessories/crown.webp", "pivot": {"x": 0.5, "y": 0.86}, "scale": 0.52},
-    {"id": "red_scarf", "name": "Red Scarf", "slot": "neck", "price": 30, "image": "accessories/red_scarf.webp", "pivot": {"x": 0.5, "y": 0.22}, "scale": 1.08},
-    {"id": "bell_collar", "name": "Bell Collar", "slot": "neck", "price": 25, "image": "accessories/bell_collar.webp", "pivot": {"x": 0.5, "y": 0.24}, "scale": 1.0}
+    {"id": "royal_crown", "name": "Royal Crown", "slot": "head", "price": 60, "image": "accessories/royal_crown.webp", "pivot": {"x": 0.5, "y": 0.86}, "scale": 0.52},
+    {"id": "heart_tiara", "name": "Heart Tiara", "slot": "head", "price": 60, "image": "accessories/heart_tiara.webp", "pivot": {"x": 0.5, "y": 0.86}, "scale": 0.52},
+    {"id": "paw_crown", "name": "Paw Crown", "slot": "head", "price": 80, "image": "accessories/paw_crown.webp", "pivot": {"x": 0.5, "y": 0.86}, "scale": 0.52},
+    {"id": "ice_tiara", "name": "Ice Tiara", "slot": "head", "price": 80, "image": "accessories/ice_tiara.webp", "pivot": {"x": 0.5, "y": 0.86}, "scale": 0.52},
+    {"id": "ribbon_crown", "name": "Ribbon Crown", "slot": "head", "price": 70, "image": "accessories/ribbon_crown.webp", "pivot": {"x": 0.5, "y": 0.86}, "scale": 0.5},
+    {"id": "pink_bell", "name": "Pink Bell", "slot": "neck", "price": 25, "image": "accessories/pink_bell.webp", "pivot": {"x": 0.502, "y": 0.385}, "scale": 1.28},
+    {"id": "blue_fish", "name": "Blue Fish", "slot": "neck", "price": 25, "image": "accessories/blue_fish.webp", "pivot": {"x": 0.498, "y": 0.393}, "scale": 1.307},
+    {"id": "purple_star", "name": "Purple Star", "slot": "neck", "price": 25, "image": "accessories/purple_star.webp", "pivot": {"x": 0.5, "y": 0.387}, "scale": 1.307},
+    {"id": "heart_lace", "name": "Heart Lace", "slot": "neck", "price": 35, "image": "accessories/heart_lace.webp", "pivot": {"x": 0.497, "y": 0.312}, "scale": 1.419},
+    {"id": "mint_daisy", "name": "Mint Daisy", "slot": "neck", "price": 25, "image": "accessories/mint_daisy.webp", "pivot": {"x": 0.5, "y": 0.364}, "scale": 1.297},
+    {"id": "pink_bandana", "name": "Gingham Bandana", "slot": "neck", "price": 30, "image": "accessories/pink_bandana.webp", "pivot": {"x": 0.434, "y": 0.365}, "scale": 1.544},
+    {"id": "fish_bandana", "name": "Fish Bandana", "slot": "neck", "price": 30, "image": "accessories/fish_bandana.webp", "pivot": {"x": 0.432, "y": 0.36}, "scale": 1.531},
+    {"id": "teddy_bandana", "name": "Teddy Bandana", "slot": "neck", "price": 30, "image": "accessories/teddy_bandana.webp", "pivot": {"x": 0.409, "y": 0.364}, "scale": 1.509},
+    {"id": "star_bandana", "name": "Star Bandana", "slot": "neck", "price": 30, "image": "accessories/star_bandana.webp", "pivot": {"x": 0.426, "y": 0.39}, "scale": 1.374},
+    {"id": "clover_bandana", "name": "Clover Bandana", "slot": "neck", "price": 30, "image": "accessories/clover_bandana.webp", "pivot": {"x": 0.444, "y": 0.364}, "scale": 1.432},
+    {"id": "sunny_bow", "name": "Sunny Bow", "slot": "neck", "price": 40, "image": "accessories/sunny_bow.webp", "pivot": {"x": 0.463, "y": 0.295}, "scale": 1.579},
+    {"id": "sailor_ribbon", "name": "Sailor Ribbon", "slot": "neck", "price": 40, "image": "accessories/sailor_ribbon.webp", "pivot": {"x": 0.486, "y": 0.335}, "scale": 1.398},
+    {"id": "bell_lace", "name": "Bell Lace", "slot": "neck", "price": 45, "image": "accessories/bell_lace.webp", "pivot": {"x": 0.498, "y": 0.314}, "scale": 1.481},
+    {"id": "sage_daisy", "name": "Sage Daisy", "slot": "neck", "price": 40, "image": "accessories/sage_daisy.webp", "pivot": {"x": 0.485, "y": 0.259}, "scale": 1.403},
+    {"id": "lilac_pompom", "name": "Lilac Pompom", "slot": "neck", "price": 45, "image": "accessories/lilac_pompom.webp", "pivot": {"x": 0.484, "y": 0.315}, "scale": 1.343}
   ]
 }

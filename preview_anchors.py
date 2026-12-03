@@ -1,6 +1,6 @@
 """Ghép phụ kiện lên mọi ảnh mèo theo cat_anchors.json, giống cách app vẽ.
 
-python preview_anchors.py [thư mục xuất] [id món đồ ...]   (mặc định: vương miện + khăn)
+python preview_anchors.py [thư mục xuất] [id món đồ ...]   (mặc định: vương miện + khăn tam giác)
 """
 import json
 import sys
@@ -50,7 +50,7 @@ def dress(path, anchors, worn):
 
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
-    wanted = sys.argv[2:] or ["crown", "red_scarf"]
+    wanted = sys.argv[2:] or ["royal_crown", "pink_bandana"]
     items = {item["id"]: item for item in load("accessories/accessories.json")["accessories"]}
     worn = [items[key] for key in wanted]
     cats = load("cat_funiture/cat_anchors.json")["cats"]
