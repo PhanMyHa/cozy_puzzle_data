@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "accessories": [
+    {"id": "crown", "name": "Golden Crown", "slot": "head", "price": 60, "image": "accessories/crown.webp", "pivot": {"x": 0.5, "y": 0.86}, "scale": 0.52},
+    {"id": "red_scarf", "name": "Red Scarf", "slot": "neck", "price": 30, "image": "accessories/red_scarf.webp", "pivot": {"x": 0.5, "y": 0.22}, "scale": 1.08},
+    {"id": "bell_collar", "name": "Bell Collar", "slot": "neck", "price": 25, "image": "accessories/bell_collar.webp", "pivot": {"x": 0.5, "y": 0.24}, "scale": 1.0}
+  ]
+}
