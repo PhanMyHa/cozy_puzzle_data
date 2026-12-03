@@ -8,9 +8,9 @@
       "rarity": "COMMON",
       "theme_id": "SLEEPY",
       "description": "Milo loves to sleep in sunny spots and dreams of a big adventure!",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/01_Milo.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_001.webp",
       "image_asset": "img_cat_milo",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/01_Milo.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_001.webp",
       "unlock_condition": {
         "type": "DEFAULT_UNLOCKED"
       },
@@ -22,9 +22,9 @@
       "rarity": "COMMON",
       "theme_id": "SLEEPY",
       "description": "Luna loves curling up on cozy blankets while listening to rain.",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/02_Luna.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_002.webp",
       "image_asset": "img_cat_luna",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/02_Luna.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_002.webp",
       "unlock_condition": {
         "type": "COMPLETE_LEVEL",
         "mode": "CAT_PUZZLE",
@@ -39,9 +39,9 @@
       "rarity": "RARE",
       "theme_id": "SLEEPY",
       "description": "Snow is a quiet kitten who loves fluffy cushions and gentle pets.",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/03_Snow.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_003.webp",
       "image_asset": "img_cat_snow",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/03_Snow.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_003.webp",
       "unlock_condition": {
         "type": "COMPLETE_TOTAL_LEVELS",
         "count": 3
@@ -54,9 +54,9 @@
       "rarity": "EPIC",
       "theme_id": "CHEF",
       "description": "Oliver is a master pastry chef making miniature fish pies!",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/04_Biscuit.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_004.webp",
       "image_asset": "img_cat_oliver",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/04_Biscuit.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_004.webp",
       "unlock_condition": {
         "type": "COMPLETE_LEVEL",
         "mode": "COLOR_THE_CAT",
@@ -71,9 +71,9 @@
       "rarity": "RARE",
       "theme_id": "CHEF",
       "description": "Coco loves taste-testing warm sweet milk and honey buns.",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/06_Coco.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_005.webp",
       "image_asset": "img_cat_coco",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/06_Coco.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_005.webp",
       "unlock_condition": {
         "type": "EARN_TOTAL_STARS",
         "count": 6
@@ -86,9 +86,9 @@
       "rarity": "COMMON",
       "theme_id": "CHEF",
       "description": "Waffles wears a tiny apron and flips fish-shaped pancakes.",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/04_Biscuit.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_006.webp",
       "image_asset": "img_cat_waffles",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/04_Biscuit.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_006.webp",
       "unlock_condition": {
         "type": "COMPLETE_LEVEL",
         "mode": "SLIDE_THE_CAT",
@@ -103,9 +103,9 @@
       "rarity": "EPIC",
       "theme_id": "SPACE",
       "description": "Leo explores the galaxy in his cozy little bubble astronaut helmet!",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/09_Tiger.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_007.webp",
       "image_asset": "img_cat_leo",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/09_Tiger.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_007.webp",
       "unlock_condition": {
         "type": "COMPLETE_LEVEL",
         "mode": "FIND_THE_PAIR",
@@ -120,9 +120,9 @@
       "rarity": "RARE",
       "theme_id": "SPACE",
       "description": "Nova catches shooting star dust in jars and dreams of the moon.",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/10_Mallow.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_008.webp",
       "image_asset": "img_cat_nova",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/10_Mallow.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_008.webp",
       "unlock_condition": {
         "type": "COMPLETE_TOTAL_LEVELS",
         "count": 6
@@ -135,9 +135,9 @@
       "rarity": "LEGENDARY",
       "theme_id": "SPACE",
       "description": "Comet zooms across the night sky leaving trails of sparkles.",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/11_Boba.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_009.webp",
       "image_asset": "img_cat_comet",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/11_Boba.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_009.webp",
       "unlock_condition": {
         "type": "EARN_TOTAL_STARS",
         "count": 18
@@ -150,9 +150,9 @@
       "rarity": "RARE",
       "theme_id": "GARDEN",
       "description": "Bella loves napping among chamomile blossoms and butterflies.",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/07_Milk.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_010.webp",
       "image_asset": "img_cat_bella",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/07_Milk.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_010.webp",
       "unlock_condition": {
         "type": "COMPLETE_LEVEL",
         "mode": "CAT_PUZZLE",
@@ -167,9 +167,9 @@
       "rarity": "COMMON",
       "theme_id": "GARDEN",
       "description": "Clover is a lucky calico cat who always finds four-leaf clovers.",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/08_Mochi.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_001.webp",
       "image_asset": "img_cat_clover",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/08_Mochi.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_001.webp",
       "unlock_condition": {
         "type": "DEFAULT_UNLOCKED"
       },
@@ -181,9 +181,9 @@
       "rarity": "LEGENDARY",
       "theme_id": "GARDEN",
       "description": "Pudding is a curious cat who loves exploring new magical places!",
-      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/12_Pudding.webp",
+      "image_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_002.webp",
       "image_asset": "img_cat_pudding",
-      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cats/12_Pudding.webp",
+      "thumbnail_url": "https://raw.githubusercontent.com/PhanMyHa/cozy_puzzle_data/main/cat_funiture/cat/item_002.webp",
       "unlock_condition": {
         "type": "COMPLETE_TOTAL_LEVELS",
         "count": 10

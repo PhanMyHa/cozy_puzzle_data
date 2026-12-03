@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "backgrounds": [
+    {"id": "lavender_crystal", "name": "Lavender Crystal", "image": "background_room/lavender_crystal.webp"},
+    {"id": "princess_roses", "name": "Princess Roses", "image": "background_room/princess_roses.webp"},
+    {"id": "plant_corner", "name": "Plant Corner", "image": "background_room/plant_corner.webp"},
+    {"id": "pastel_corner", "name": "Pastel Corner", "image": "background_room/pastel_corner.webp"},
+    {"id": "cat_room", "name": "Cat Room", "image": "background_room/cat_room.webp"},
+    {"id": "floral_corner", "name": "Floral Corner", "image": "background_room/floral_corner.webp"}
+  ]
+}

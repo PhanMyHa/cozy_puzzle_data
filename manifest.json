@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "data_version": 7,
+  "data_version": 8,
   "app_min_version": "1.0",
   "updated_at": "2026-12-03T00:00:00Z",
   "files": {
@@ -22,6 +22,7 @@
     "cat_anchors": "cat_funiture/cat_anchors.json",
     "recipes": "market/recipes.json",
     "room_index": "cat_funiture/index.json",
-    "cat_action_map": "cat_funiture/cat_action_map.json"
+    "cat_action_map": "cat_funiture/cat_action_map.json",
+    "backgrounds": "background_room/backgrounds.json"
   }
 }
