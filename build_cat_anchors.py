@@ -6,6 +6,9 @@ Sửa số ở bảng dưới rồi chạy:  python build_cat_anchors.py  và  p
 import json
 import math
 from pathlib import Path
+
+import cv2
+import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).parent
@@ -69,6 +72,148 @@ FRAMES = {
     ],
 }
 
+# Các mèo còn lại: chỉ đánh dấu frame 001 của mỗi hành động, các frame sau được dò theo.
+# Toạ độ pixel đọc trên lưới 2x: x = pixel/2, y = pixel/2 + 60.
+# (đầu), góc đầu, (cằm) hoặc None khi tư thế giấu cổ, [chân che cổ: (x, y, rx, ry)]
+def at(x, y):
+    return (x / 2, y / 2 + 60)
+
+
+def pose(head, chin=None, angle=0, paw=None):
+    paws = [(*at(paw[0], paw[1]), paw[2] / 2, paw[3] / 2)] if paw else []
+    return (at(*head), angle, at(*chin) if chin else None, paws)
+
+
+TRACKED = {
+    "001": {
+        "vay_duoi": pose((143, 108), (118, 260)),
+        "di_bo": pose((126, 96), (96, 246)),
+        "an": pose((140, 135), (122, 283), paw=(112, 294, 28, 30)),
+        "nhay_vui": pose((143, 92), (138, 212)),
+        "ngu": pose((125, 232)),
+        "vuon_nguoi": pose((156, 228)),
+    },
+    "002": {
+        "di_bo": pose((141, 108), (112, 262)),
+        "an": pose((157, 205)),
+        "ngu": pose((135, 250)),
+        "lan_loc": pose((112, 232), angle=-50),
+    },
+    "003": {
+        "vay_duoi": pose((130, 100), (115, 256)),
+        "di_bo": pose((126, 96), (96, 255)),
+        "an": pose((132, 128), (120, 283), paw=(104, 296, 30, 35)),
+        "nhay_vui": pose((128, 85), (126, 205)),
+        "ngu": pose((120, 232)),
+        "vuon_nguoi": pose((156, 228)),
+    },
+    "004": {
+        "vay_duoi": pose((148, 154), (122, 296)),
+        "di_bo": pose((171, 102), (130, 255)),
+        "an": pose((185, 114), (150, 262), paw=(128, 304, 28, 34)),
+        "nhay_vui": pose((186, 118), (146, 234)),
+        "ngu": pose((135, 240)),
+        "vuon_nguoi": pose((160, 222)),
+        "lan_loc": pose((68, 282), angle=-60),
+    },
+    "005": {
+        "vay_duoi": pose((140, 112), (120, 258)),
+        "di_bo": pose((126, 92), (96, 250)),
+        "an": pose((147, 128), (127, 270), paw=(112, 300, 32, 34)),
+        "nhay_vui": pose((148, 95), (148, 222)),
+        "ngu": pose((128, 232)),
+        "vuon_nguoi": pose((158, 215)),
+    },
+    "006": {
+        "vay_duoi": pose((135, 98), (112, 254)),
+        "di_bo": pose((126, 96), (96, 256)),
+        "an": pose((137, 128), (122, 276), paw=(100, 296, 30, 34)),
+        "nhay_vui": pose((143, 84), (143, 210)),
+        "ngu": pose((130, 232)),
+        "vuon_nguoi": pose((161, 222)),
+    },
+    "007": {
+        "vay_duoi": pose((130, 100), (115, 242)),
+        "di_bo": pose((121, 94), (96, 245)),
+        "an": pose((130, 125), (117, 270), paw=(90, 292, 28, 34)),
+        "nhay_vui": pose((156, 92), (143, 224)),
+        "ngu": pose((120, 230)),
+        "vuon_nguoi": pose((166, 222)),
+    },
+    "008": {
+        "vay_duoi": pose((142, 135), (122, 283)),
+        "di_bo": pose((141, 115), (104, 272)),
+        "an": pose((147, 128), (142, 274), paw=(134, 298, 34, 30)),
+        "nhay_vui": pose((156, 102), (143, 235)),
+        "ngu": pose((130, 218)),
+        "vuon_nguoi": pose((164, 212)),
+    },
+    "010": {
+        "vay_duoi": pose((135, 118), (112, 255)),
+        "di_bo": pose((140, 116), (100, 256)),
+        "an": pose((142, 135), (127, 272), paw=(112, 298, 34, 34)),
+        "nhay_vui": pose((170, 94), (160, 218)),
+        "ngu": pose((130, 232)),
+        "vuon_nguoi": pose((148, 228)),
+    },
+}
+
+
+def gray(path):
+    """Ảnh xám trên nền trung tính để so khớp."""
+    image = Image.open(path).convert("RGBA")
+    back = Image.new("RGBA", image.size, (128, 128, 128, 255))
+    return np.array(Image.alpha_composite(back, image).convert("L"))
+
+
+def track(first, frame, head, chin, turn):
+    """Độ dời (dx, dy) và góc quay của đầu trong [frame] so với [first]."""
+    height, width = first.shape
+    x, y = head
+    bottom = chin[1] if chin else y + 55
+    left, right = max(int(x - 45), 0), min(int(x + 45), width)
+    top, bottom = max(int(y - 22), 0), min(int(bottom), height)
+    template = first[top:bottom, left:right]
+    pad = 40
+    best = None
+    for angle in range(-turn, turn + 1, 3):
+        matrix = cv2.getRotationMatrix2D((x, y), angle, 1)
+        turned = cv2.warpAffine(frame, matrix, (width, height), borderValue=128)
+        turned = cv2.copyMakeBorder(turned, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=128)
+        area = turned[top:bottom + 2 * pad, left:right + 2 * pad]
+        score = cv2.matchTemplate(area, template, cv2.TM_CCOEFF_NORMED)
+        _, value, _, (px, py) = cv2.minMaxLoc(score)
+        value -= abs(angle) * 0.001   # hoà điểm thì chọn góc nhỏ
+        if best is None or value > best[0]:
+            best = (value, px - pad, py - pad, angle)
+    return best[1], best[2], best[3]
+
+
+def tracked_entries(code, clip, head, angle, chin, paws):
+    folder = ROOT / "cat_funiture" / f"cat_action_{code}" / clip
+    frames = sorted(folder.glob("*.webp"))
+    first = gray(frames[0])
+    height, width = first.shape
+    turn = 30 if clip in ("lan_loc", "nhay_vui") else 12
+    for index, path in enumerate(frames):
+        dx, dy, spin = track(first, gray(path), head, chin, turn) if index else (0, 0, 0)
+        sin, cos = math.sin(math.radians(spin)), math.cos(math.radians(spin))
+
+        def move(point):
+            ox, oy = point[0] - head[0] + dx, point[1] - head[1] + dy
+            return (head[0] + ox * cos - oy * sin, head[1] + ox * sin + oy * cos)
+
+        new_head = move(head)
+        new_chin = move(chin) if chin else None
+        ovals = [(*move((px, py)), rx, ry) for px, py, rx, ry in paws]
+        key = path.relative_to(ROOT).as_posix()
+        yield key, entry(
+            key,
+            (new_head[0] / width, new_head[1] / height), 0.54, angle + spin,
+            (new_chin[0] / width, new_chin[1] / height) if new_chin else None, 0.33, 0.05,
+            [(px / width, py / height, rx / width, ry / height) for px, py, rx, ry in ovals],
+        )
+
 
 def r(value):
     return round(value, 4)
@@ -112,6 +257,9 @@ def main():
         for index, (hx, hy, angle, chin, neck_w, paws) in enumerate(frames, 1):
             path = f"cat_funiture/cat_action_002/{clip}/{clip}_{index:03d}.webp"
             cats[path] = entry(path, (hx, hy), 0.54, angle, chin, neck_w, 0.05, paws)
+    for code, clips in TRACKED.items():
+        for clip, marks in clips.items():
+            cats.update(tracked_entries(code, clip, *marks))
     body = ",\n".join(f"    {json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}" for k, v in cats.items())
     (ROOT / "cat_funiture" / "cat_anchors.json").write_text(
         '{\n  "schema_version": 1,\n  "cats": {\n' + body + "\n  }\n}\n", encoding="utf-8", newline="\n")
