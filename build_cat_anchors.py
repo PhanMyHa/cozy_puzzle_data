@@ -11,6 +11,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+import build_idle_frames as idle
+
 ROOT = Path(__file__).parent
 
 # Ảnh tĩnh: (đầu x, đầu y, cằm x, cằm y, bề rộng cổ)
@@ -248,6 +250,24 @@ def entry(path, head, head_w, head_angle, chin, neck_w, rise, paws):
     return data
 
 
+def idle_entry(code, static):
+    """Anchor của frame đứng yên: anchor ảnh tĩnh, dời và co theo cách đặt ảnh vào frame."""
+    image, box, scale, left, top = idle.placement(code)
+
+    def x(value):
+        return r((left + (value * image.width - box[0]) * scale) / idle.WIDTH)
+
+    def y(value):
+        return r((top + (value * image.height - box[1]) * scale) / idle.HEIGHT)
+
+    def anchor(a):
+        return {"x": x(a["x"]), "y": y(a["y"]), "w": r(a["w"] * image.width * scale / idle.WIDTH),
+                "angle": a["angle"]}
+
+    return {"head": anchor(static["head"]), "neck": anchor(static["neck"]),
+            "cover": [[[x(px), y(py)] for px, py in polygon] for polygon in static["cover"]]}
+
+
 def main():
     cats = {}
     for name, (hx, hy, cx, cy, neck_w) in STATIC.items():
@@ -257,6 +277,9 @@ def main():
         for index, (hx, hy, angle, chin, neck_w, paws) in enumerate(frames, 1):
             path = f"cat_funiture/cat_action_002/{clip}/{clip}_{index:03d}.webp"
             cats[path] = entry(path, (hx, hy), 0.54, angle, chin, neck_w, 0.05, paws)
+    for code in idle.CODES:
+        key = f"cat_funiture/cat_action_{code}/dung_yen/dung_yen_001.webp"
+        cats[key] = idle_entry(code, cats[f"cat_funiture/cat/item_{code}.webp"])
     for code, clips in TRACKED.items():
         for clip, marks in clips.items():
             cats.update(tracked_entries(code, clip, *marks))
